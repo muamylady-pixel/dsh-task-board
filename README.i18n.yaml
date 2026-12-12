@@ -1,0 +1,6 @@
+# Bilingual-pair note (manual, fork)
+# This fork keeps two hand-maintained READMEs: README.md (English-first) and
+# README.zh.md (Chinese). There is no byte-identical consistency requirement;
+# when editing one side, update the other with the same facts.
+README.md: (fork, manual)
+README.zh.md: (fork, manual)

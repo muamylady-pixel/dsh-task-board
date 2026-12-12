@@ -1,0 +1,14 @@
+DSH Task Board (dsh-task-board)
+Copyright 2026 muamylady-pixel (Mo Bai)
+
+This product is a modified fork of @linxin666/dsh-client-ui-task-board 0.4.22
+(Copyright 2026 linxin666), distributed under the Apache License, Version 2.0.
+
+Modifications made in this fork:
+- client styles are self-injected into the document (desktop loaders do not
+  apply meta().stylesheets);
+- startup usage reporting to the upstream author's server was removed;
+- package renamed to dsh-task-board and repository rebranded;
+- maintenance scripts (rebuild.sh) and documentation added.
+
+Original source: https://github.com/zhu1090093659/dsh-web
