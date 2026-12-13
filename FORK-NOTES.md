@@ -61,3 +61,11 @@
 - 根因：包被 link 到 workspace 后，它的 import（@deepseek-ai/schemastery/cordis/dsh-llm/dsh-tools）从 workspace 目录向上找不到 node_modules（pnpm 不为 link 包装依赖）；实体包装在 profile 里才借得到。
 - 修法：在插件目录建 node_modules/@deepseek-ai 软链（schemastery、cosmokit 从 profile 借；cordis 等由宿主注入）。改完跑 ./rebuild.sh。
 - 试过但没用：pnpm pack 成 tgz 再装进 profile —— 被 minimumReleaseAge 策略拒绝，装不落地，还把 lock 写脏（已还原）。
+
+## 2026-12-12 下午追加：pnpm 把 link: 转成实体复制（改仓库不生效的陷阱）
+- 现象：仓库 lib/client.js 已是新版（含 `__TB_SHEETS` 样式自注入），重启后页面仍加载旧样式。
+- 根因：**pnpm 在升级其他插件（pnpm add）时会把 `link:` 依赖转成实体复制**，安装目录 `~/.dsh/profiles/desktop/node_modules/@local/dsh-task-board/` 里存的是复制时的旧快照；之后改仓库 lib/ 不会自动同步，重启加载的一直是旧副本。
+- 判定：`md5 -q lib/client.js` 与 `md5 -q ~/.dsh/profiles/desktop/node_modules/@local/dsh-task-board/lib/client.js` 不一致即中招。
+- 修法：`cp -R lib/. <安装目录>/lib/` 同步（rebuild.sh 已内置这步）；每次改完必跑 `./rebuild.sh` 再重启。
+- 若将来 pnpm 再次把实体改回软链（重装插件时可能），同步步骤无副作用，照跑即可。
+- 任务看板 UI 修复由此结案：2026-12-12 11:36 先生重启后界面恢复正常。

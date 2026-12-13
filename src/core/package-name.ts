@@ -6,4 +6,4 @@
  * mounts the package from a versioned profile path. The host half spells the
  * same name in its single-mount guard (src/index.ts); the two move together.
  */
-export const TASK_BOARD_PACKAGE = '@local/dsh-task-board'
+export const TASK_BOARD_PACKAGE = '@kyan.31/dsh-task-board'

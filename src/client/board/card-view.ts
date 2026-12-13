@@ -6,7 +6,7 @@
  * every rule is unit-testable without mounting React. Nothing here writes the
  * record: the type prefix, the tone and the time label are presentation only.
  *
- * @module @local/dsh-task-board/client/board/card-view
+ * @module @kyan.31/dsh-task-board/client/board/card-view
  */
 import { hasOpenExecution, type ExecutionOutcome, type ExecutionRecord, type TaskRecord, type TaskStatus } from '../../core/tasks.ts'
 import type { TaskBoardKey } from '../locales.ts'

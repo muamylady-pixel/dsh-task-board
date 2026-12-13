@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 — 2026-12-13
+
+修复 0.5.0 对第三方不可安装的问题。
+
+- **包身份统一**：`cordis.patch.yml` 的 `name`、客户端模块 id、宿主单次挂载 id、设置卡片 `bundle` 名，全部由 `@local/dsh-task-board` 改为发布包名 `@kyan.31/dsh-task-board`。
+  - 0.5.0 的 patch 指向 `@local/dsh-task-board`，而 npm 包名是 `@kyan.31/dsh-task-board`；第三方 `dsh plugin add` 后按 `@local` 找包必然落空，插件不会挂载、界面无入口。
+- 本机现有部署（`@local/dsh-task-board`）不受影响：本机走独立 tgz 快照，不再同步本仓库产物。
+
 ## 0.5.0 — 2026-12-12
 
 首次以 `dsh-task-board` 发布（fork 自 `@linxin666/dsh-client-ui-task-board@0.4.22`）。

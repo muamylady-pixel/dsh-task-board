@@ -535,7 +535,7 @@ export async function resolveExecutionAgent(
  * @param ctx - the plugin context (systemPrompt injected).
  * @param config - resolved plugin config (schema defaults applied by the loader).
  */
-export const apply = mountOnce('@local/dsh-task-board', applyImpl)
+export const apply = mountOnce('@kyan.31/dsh-task-board', applyImpl)
 
 function applyImpl(ctx: Context, config?: Config): void {
   /** Current master switch (the browser half reads the same field from its own form). */

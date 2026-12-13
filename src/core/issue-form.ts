@@ -6,7 +6,7 @@
  * The patterns are data about those forms, not UI copy, so they live in the
  * shared core rather than in a locale dictionary; the browser half imports them.
  *
- * @module @local/dsh-task-board/core/issue-form
+ * @module @kyan.31/dsh-task-board/core/issue-form
  */
 
 /** Section headings whose body is the issue's own summary (zh and en forms). */

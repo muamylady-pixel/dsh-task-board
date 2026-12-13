@@ -154,7 +154,7 @@ export const inject = ['slots', 'sessions', 'workspaces', 'connection', 'configF
 export function apply(ctx: ClientContext): void {
   // Anonymous install heartbeat (docs/telemetry.md): one beat per browser per
   // UTC day, package name only, silent failure.
-  reportDailyHeartbeat([{ name: '@local/dsh-task-board' }])
+  reportDailyHeartbeat([{ name: '@kyan.31/dsh-task-board' }])
 
   // A duplicated client injection (module factory executed twice in one page
   // lifetime) would otherwise mount a second sidebar entry and board view.
@@ -197,7 +197,7 @@ export function apply(ctx: ClientContext): void {
 
   const settingsCard = new TaskBoardSettingsCardController(settingsForm, request => clientService.dispatch(request))
   installPluginCard(ctx, {
-    bundle: '@local/dsh-task-board',
+    bundle: '@kyan.31/dsh-task-board',
     id: 'task-board',
     order: 110,
     locale: NS,

@@ -1,7 +1,7 @@
 {
   "name": "@kyan.31/dsh-task-board",
   "description": "Host-authoritative task board for DeepSeek Harness (Web GUI): kanban cards, real session execution, cron scheduling, and idle-sleep protection. Includes desktop fixes (self-injected styles, no telemetry). / 任务看板：宿主权威的任务卡片、真实会话执行、定时调度，桌面端可用。",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "icon": "icon.svg",
   "type": "module",
   "main": "lib/index.js",
